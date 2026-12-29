@@ -1066,7 +1066,17 @@
             <assert-eq>"9007199254740993"</assert-eq>
         </result>
     </test-case>
-
+    
+    <test-case name="format-integer-084">
+        <description>Values at the limits of numeric precision.</description>
+        <created by="Michael Kay" on="2026-12-29"/>
+        <dependency type="spec" value="XP30+ XQ30+"/>
+        <test>format-integer(18446744073709551619, "1")</test>
+        <result>
+            <assert-eq>"18446744073709551619"</assert-eq>
+        </result>
+    </test-case>
+    
     <test-case name="format-integer-090">
         <description>Evaluation of format-integer function.</description>
         <created by="Christian Gruen" on="2026-10-26"/>

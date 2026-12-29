@@ -1263,5 +1263,43 @@
          <assert-string-value>0.000000000000000001</assert-string-value>
       </result>
    </test-case>
-
+   
+   <test-case name="op-numeric-multiply-10">
+      <description>xs:decimal overflow (Saxon bug 7381)</description>
+      <created by="Michael Kay after Svante Schubert" on="2026-12-29"/>
+      <dependency type="spec" value="XP30+ XQ30+"/>
+      <test>fold-left(1 to 31, 10.0, function($x, $y) {$x * $x})</test>
+      <result>
+         <any-of>
+            <assert>$result gt math:pow(10, 100)</assert>
+            <error code="FOAR0002"/>
+         </any-of>
+      </result>
+   </test-case>
+   
+   <test-case name="op-numeric-multiply-11">
+      <description>xs:decimal overflow (Saxon bug 7381)</description>
+      <created by="Michael Kay after Svante Schubert" on="2026-12-29"/>
+      <dependency type="spec" value="XP30+ XQ30+"/>
+      <test>fold-left(1 to 32, 10.0, function($x, $y) {$x * $x})</test>
+      <result>
+         <any-of>
+            <assert>$result gt math:pow(10, 100)</assert>
+            <error code="FOAR0002"/>
+         </any-of>
+      </result>
+   </test-case>
+   
+   <test-case name="op-numeric-multiply-12">
+      <description>xs:decimal underflow (Saxon bug 7381)</description>
+      <created by="Michael Kay after Svante Schubert" on="2026-12-29"/>
+      <dependency type="spec" value="XP30+ XQ30+"/>
+      <test>fold-left(1 to 32, 0.1, function($x, $y) {$x * $x})</test>
+      <result>
+         <assert-eq>0</assert-eq>
+      </result>
+   </test-case>
+   
+   
+   
 </test-set>

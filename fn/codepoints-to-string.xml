@@ -1160,5 +1160,15 @@
          <error code="FOCH0001"/>
       </result>
    </test-case>
+   
+   <test-case name="fn-codepoints-to-string-20">
+      <description>Values at the limits of numeric precision.</description>
+      <created by="Michael Kay" on="2026-12-29"/>
+      <dependency type="spec" value="XP30+ XQ30+"/>
+      <test>codepoints-to-string(18446744073709551681)</test>
+      <result>
+         <error code="FOCH0001"/>
+      </result>
+   </test-case>
 
 </test-set>

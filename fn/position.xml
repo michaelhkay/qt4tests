@@ -246,6 +246,37 @@
          <assert-deep-eq>1 to 44</assert-deep-eq>
       </result>
    </test-case>
+   
+   <test-case name="position-25">
+      <description> Test against extreme values </description>
+      <created by="Michael Kay" on="2026-12-29"/>
+      <environment ref="works-mod"/>
+      <test>(1, 2, 3)[position() != 4294967297]</test>
+      <result>
+         <assert-deep-eq>1, 2, 3</assert-deep-eq>
+      </result>
+   </test-case>
+   
+   <test-case name="position-26">
+      <description> Test against extreme values </description>
+      <created by="Michael Kay" on="2026-12-29"/>
+      <environment ref="works-mod"/>
+      <test>(1, 2, 3)[position() lt 18446744073709551616]</test>
+      <result>
+         <assert-deep-eq>1, 2, 3</assert-deep-eq>
+      </result>
+   </test-case>
+   
+   <test-case name="position-27">
+      <description> Test against extreme values </description>
+      <created by="Michael Kay" on="2026-12-29"/>
+      <environment ref="works-mod"/>
+      <test>(1, 2, 3)[position() gt 9223372036854775807]</test>
+      <result>
+         <assert-empty/>
+      </result>
+   </test-case>
+   
 
    <test-case name="K-ContextPositionFunc-1">
       <description> A test whose essence is: `position(1)`. </description>

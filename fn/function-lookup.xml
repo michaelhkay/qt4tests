@@ -6399,6 +6399,16 @@
     </result>
   </test-case>
   
+  <test-case name="fn-function-lookup-831">
+    <description>Supply extreme value of arity</description>
+    <created by="Michael Kay" on="2026-12-29"/>
+    <dependency type="spec" value="XP31+ XQ31+"/>
+    <test>exists(function-lookup(xs:QName('fn:abs'), 4294967297))</test>
+    <result>
+        <assert-false/>
+    </result>
+  </test-case>
+  
   <test-case name="fn-function-lookup-901">
     <description>Attempts to lookup a context-dependent function when there is no context item. QT4 issue 894</description>
     <created by="Michael Kay" on="2023-12-13"/>

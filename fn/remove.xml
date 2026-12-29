@@ -617,5 +617,15 @@
          </any-of>
       </result>
    </test-case>
+     
+   <test-case name="remove-412" covers-40="PR313">
+      <description>Multiple values at the limits of numeric precision.</description>
+      <created by="Michael Kay" on="2026-12-29"/>
+      <dependency type="spec" value="XP40+ XQ40+"/>
+      <test>remove(("a", "b"), (-4294967294, 1, 4294967297))</test>
+      <result>
+         <assert-deep-eq>"b"</assert-deep-eq>
+      </result>
+   </test-case>
 
 </test-set>
